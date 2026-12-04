@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f7fa" />
+    <meta name="description" content="Dashboard monitoring debit air dan status deteksi kebocoran berbasis IoT." />
+    <title>Monitoring Air | Sistem Deteksi Kebocoran</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="dashboard.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="#overview" aria-label="Monitoring Air, halaman utama">
+          <span class="brand-mark"><i data-lucide="droplets"></i></span>
+          <span class="brand-copy"><strong>Alir<span>Monitor</span></strong><small>WATER SYSTEMS / 01</small></span>
+        </a>
+
+        <div class="nav-caption">MONITORING</div>
+        <nav class="primary-nav">
+          <a class="nav-link is-active" href="#overview"><i data-lucide="layout-dashboard"></i><span>Ikhtisar</span></a>
+          <a class="nav-link" href="#flow-section"><i data-lucide="activity"></i><span>Debit Air</span></a>
+          <a class="nav-link" href="#history-section"><i data-lucide="clock-3"></i><span>Riwayat</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="system-note">
+            <span class="system-note-icon"><i data-lucide="radio-tower"></i></span>
+            <div><strong>Sistem IoT</strong><small>ESP32 · YF-S401 × 5</small></div>
+          </div>
+          <div class="sidebar-foot">PENELITIAN SISTEM KOMPUTER</div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb"><span>MONITORING</span><i data-lucide="chevron-right"></i><strong>Ikhtisar</strong></div>
+          <div class="topbar-actions">
+            <div class="connection-pill" id="connection-indicator" data-state="waiting" role="status">
+              <span class="connection-dot"></span><span id="connection-label">Menunggu koneksi</span>
+            </div>
+            <button class="icon-button" id="refresh-button" type="button" title="Perbarui data" aria-label="Perbarui data">
+              <i data-lucide="refresh-cw"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PEMANTAUAN JARINGAN PIPA RUMAH TANGGA</p>
+            <h1>Dashboard <span>Monitoring</span></h1>
+            <p class="page-subtitle">Pantau aliran air dan status sistem deteksi kebocoran.</p>
+          </div>
+          <div class="updated-at"><i data-lucide="history"></i><span>Pembaruan terakhir</span><strong id="last-updated">Belum ada data</strong></div>
+        </div>
+
+        <section class="status-banner" id="waiting-banner" aria-live="polite">
+          <span class="waiting-icon"><i data-lucide="radio"></i></span>
+          <div class="waiting-copy"><strong id="waiting-title">Menunggu data dari ESP32</strong><p id="waiting-detail">Data pengukuran akan tampil setelah perangkat mengirimkan pembacaan ke Firebase.</p></div>
+          <span class="waiting-tag" id="waiting-tag">BELUM ADA DATA</span>
+        </section>
+
+        <section class="section-block" id="flow-section" aria-labelledby="sensor-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">PEMBACAAN LANGSUNG</p><h2 id="sensor-heading">Debit sensor</h2></div>
+            <span class="section-meta"><span class="live-dot"></span>5 titik pemantauan</span>
+          </div>
+          <div class="sensor-grid">
+            <article class="sensor-card sensor-master">
+              <div class="sensor-top"><span class="sensor-icon"><i data-lucide="waves"></i></span><span class="sensor-index">01 / IN</span></div>
+              <p class="sensor-name">Sensor Master</p><p class="sensor-location">Debit air masuk</p>
+              <div class="sensor-reading"><strong data-value="master">—</strong><span>L/menit</span></div>
+            </article>
+            <article class="sensor-card">
+              <div class="sensor-top"><span class="sensor-icon"><i data-lucide="git-branch"></i></span><span class="sensor-index">02 / OUT</span></div>
+              <p class="sensor-name">Sensor Cabang 1</p><p class="sensor-location">Keluaran pertama</p>
+              <div class="sensor-reading"><strong data-value="branch-1">—</strong><span>L/menit</span></div>
+            </article>
+            <article class="sensor-card">
+              <div class="sensor-top"><span class="sensor-icon"><i data-lucide="git-branch"></i></span><span class="sensor-index">03 / OUT</span></div>
+              <p class="sensor-name">Sensor Cabang 2</p><p class="sensor-location">Keluaran kedua</p>
+              <div class="sensor-reading"><strong data-value="branch-2">—</strong><span>L/menit</span></div>
+            </article>
+            <article class="sensor-card">
+              <div class="sensor-top"><span class="sensor-icon"><i data-lucide="git-branch"></i></span><span class="sensor-index">04 / OUT</span></div>
+              <p class="sensor-name">Sensor Cabang 3</p><p class="sensor-location">Keluaran ketiga</p>
+              <div class="sensor-reading"><strong data-value="branch-3">—</strong><span>L/menit</span></div>
+            </article>
+            <article class="sensor-card">
+              <div class="sensor-top"><span class="sensor-icon"><i data-lucide="git-branch"></i></span><span class="sensor-index">05 / OUT</span></div>
+              <p class="sensor-name">Sensor Cabang 4</p><p class="sensor-location">Keluaran keempat</p>
+              <div class="sensor-reading"><strong data-value="branch-4">—</strong><span>L/menit</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="analysis-grid" aria-label="Ringkasan perhitungan dan deteksi">
+          <div class="panel calculation-panel">
+            <div class="panel-heading"><div><p class="eyebrow">NERACA ALIRAN</p><h2>Perhitungan debit</h2></div><span class="formula-chip">Qc = Q1 + Q2 + Q3 + Q4</span></div>
+            <div class="calculation-values">
+              <div class="calculation-item"><span>Total debit cabang <b>Qc</b></span><strong><span data-value="total-branches">—</span><small>L/menit</small></strong></div>
+              <div class="calculation-item"><span>Selisih debit <b>ΔQ</b></span><strong><span data-value="delta">—</span><small>L/menit</small></strong></div>
+              <div class="calculation-item"><span>Threshold <b>T</b></span><strong><span data-value="threshold">—</span><small>L/menit</small></strong></div>
+            </div>
+            <div class="calculation-foot"><i data-lucide="info"></i><span>ΔQ = |Qm − Qc|. Status deteksi ditampilkan dari keputusan ESP32.</span></div>
+          </div>
+
+          <div class="panel detection-panel" id="detection-panel" data-state="waiting" aria-live="polite">
+            <div class="panel-heading"><div><p class="eyebrow">KEPUTUSAN PERANGKAT</p><h2>Status deteksi</h2></div><span class="detection-icon"><i data-lucide="shield-check"></i></span></div>
+            <div class="detection-state" id="detection-state">MENUNGGU DATA</div>
+            <p class="detection-description" id="detection-description">Status akan mengikuti hasil keputusan yang diterima dari ESP32.</p>
+            <div class="detection-source"><span></span>SUMBER STATUS: ESP32</div>
+          </div>
+        </section>
+
+        <section class="panel chart-panel" aria-labelledby="chart-heading">
+          <div class="panel-heading chart-heading">
+            <div><p class="eyebrow">TREN PENGUKURAN</p><h2 id="chart-heading">Debit terhadap waktu</h2></div>
+            <label class="select-wrap"><span class="visually-hidden">Rentang grafik</span><select id="chart-range"><option value="20">20 data terbaru</option><option value="60" selected>60 data terbaru</option><option value="120">120 data terbaru</option></select><i data-lucide="chevron-down"></i></label>
+          </div>
+          <div class="chart-legend" aria-label="Legenda grafik"><span><i class="legend-master"></i>Debit Master</span><span><i class="legend-total"></i>Total Debit Cabang</span><span><i class="legend-delta"></i>Selisih Debit (ΔQ)</span></div>
+          <div class="chart-frame"><canvas id="flow-chart" aria-label="Grafik debit terhadap waktu"></canvas><div class="chart-empty" id="chart-empty"><span><i data-lucide="chart-no-axes-combined"></i></span><strong>Belum ada data untuk digrafikkan</strong><small>Grafik akan diperbarui saat data diterima.</small></div></div>
+        </section>
+
+        <section class="panel history-panel" id="history-section" aria-labelledby="history-heading">
+          <div class="panel-heading history-heading">
+            <div><p class="eyebrow">LOG PENGUKURAN</p><h2 id="history-heading">Riwayat pengukuran</h2></div>
+            <button class="secondary-button" id="export-button" type="button"><i data-lucide="download"></i><span>Ekspor CSV</span></button>
+          </div>
+          <form class="filter-bar" id="history-filter">
+            <label><span>Dari tanggal</span><input id="filter-from" type="datetime-local" /></label>
+            <label><span>Sampai tanggal</span><input id="filter-to" type="datetime-local" /></label>
+            <button class="filter-button" type="submit"><i data-lucide="list-filter"></i><span>Terapkan</span></button>
+            <button class="reset-button" id="reset-filter" type="button">Reset</button>
+            <span class="record-count" id="record-count">0 pengukuran</span>
+          </form>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Waktu pengukuran</th><th>Debit Master</th><th>Total Cabang</th><th>Selisih ΔQ</th><th>Threshold</th><th>Status deteksi</th></tr></thead>
+              <tbody id="history-body"><tr class="empty-row"><td colspan="6"><span class="table-empty-icon"><i data-lucide="inbox"></i></span><strong>Menunggu data dari ESP32</strong><small>Riwayat akan muncul setelah pengukuran pertama diterima.</small></td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>ALIRMONITOR <b>·</b> SISTEM DETEKSI KEBOCORAN AIR</span><span>YF-S401 / ESP32 / FIREBASE REALTIME DATABASE</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
